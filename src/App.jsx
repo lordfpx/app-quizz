@@ -233,9 +233,9 @@ export default function App() {
           </div>
         </header>
 
-        <main className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+        <main className="grid gap-6">
           <section className="relative overflow-hidden rounded-3xl bg-white p-6 shadow-soft">
-            <div className="relative h-[420px] overflow-hidden rounded-2xl bg-slate-950">
+            <div className="relative h-[520px] overflow-hidden rounded-2xl bg-slate-950 md:h-[600px]">
               <img
                 src={cardImage}
                 alt="Capture d'écran d'application"
@@ -271,27 +271,6 @@ export default function App() {
                   </div>
                 </div>
               )}
-            </div>
-          </section>
-
-          <section className="flex flex-col gap-6 rounded-3xl bg-white p-6 shadow-soft">
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900">Étapes</h2>
-              <ol className="mt-4 space-y-3 text-sm text-slate-600">
-                <li>Un morceau de l'application s'affiche pendant 10 secondes.</li>
-                <li>À la fin, la réponse apparaît, le maître valide (oui/non).</li>
-                <li>L'écran complet s'affiche avant d'enchaîner.</li>
-                <li>20 applications au total, puis score final + confettis.</li>
-              </ol>
-            </div>
-            <div className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
-              {phase === "guess"
-                ? "Le joueur répond à l'oral pendant le compte à rebours."
-                : phase === "full"
-                  ? "Profitez du visuel complet pour commenter."
-                  : phase === "final"
-                    ? "Bravo ! Vous pouvez relancer une nouvelle partie."
-                    : "Le maître du jeu démarre la partie quand tout le monde est prêt."}
             </div>
           </section>
         </main>

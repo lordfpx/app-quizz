@@ -7,8 +7,7 @@ body {
 }
 
 .snippet-view {
-  transform: scale(1.35) translate(60px, 40px);
-  transform-origin: center;
+  clip-path: inset(18% 24% 22% 18% round 12px);
 }
 
 .confetti-piece {

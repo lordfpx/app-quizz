@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+import BackgroundImage from "./components/BackgroundImage.jsx";
+import OverlayPanel from "./components/OverlayPanel.jsx";
+import StatusPanel from "./components/StatusPanel.jsx";
+import TitlePanel from "./components/TitlePanel.jsx";
 
 const APPS = [
   { name: "Spotify", primary: "#1db954", accent: "#0f172a" },
@@ -197,81 +201,24 @@ export default function App() {
   };
 
   const overlay = overlayContent();
+  const isGuessPhase = phase === "guess";
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-slate-950">
-      <div className="absolute inset-0">
-        <img
-          src={cardImage}
-          alt="Capture d'écran d'application"
-          className={`h-full w-full object-contain transition-transform duration-500 ${
-            phase === "guess" ? "snippet-view" : ""
-          }`}
-        />
-      </div>
+      <BackgroundImage src={cardImage} isSnippet={isGuessPhase} />
       <div className="relative z-10 flex h-full flex-col justify-between gap-6 px-6 py-8">
         <header className="flex flex-wrap items-start justify-between gap-6">
-          {phase !== "guess" && (
-            <div className="max-w-xl rounded-2xl bg-white/90 p-5 shadow-soft backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
-                Quiz interactif
-              </p>
-              <h1 className="text-3xl font-bold text-slate-900">
-                Devine l'application
-              </h1>
-              <p className="mt-2 text-sm text-slate-600">
-                20 applications, 10 secondes pour deviner, validation par le maître du jeu.
-              </p>
-            </div>
-          )}
-          <div className="flex flex-wrap gap-4 rounded-2xl bg-white/90 px-6 py-4 shadow-soft backdrop-blur">
-            {phase !== "guess" && (
-              <div className="min-w-[90px]">
-                <p className="text-xs uppercase text-slate-400">Manches</p>
-                <p className="text-xl font-semibold text-slate-900">
-                  {round} / {TOTAL_ROUNDS}
-                </p>
-              </div>
-            )}
-            <div className="min-w-[90px]">
-              <p className="text-xs uppercase text-slate-400">Score</p>
-              <p className="text-xl font-semibold text-slate-900">{score}</p>
-            </div>
-            <div className="min-w-[90px]">
-              <p className="text-xs uppercase text-slate-400">Temps</p>
-              <p className="text-xl font-semibold text-slate-900">
-                {phase === "guess" ? timer : ROUND_TIME}
-              </p>
-            </div>
-          </div>
+          <TitlePanel hidden={isGuessPhase} />
+          <StatusPanel
+            round={round}
+            totalRounds={TOTAL_ROUNDS}
+            score={score}
+            timer={isGuessPhase ? timer : ROUND_TIME}
+            showRounds={!isGuessPhase}
+          />
         </header>
 
-        {overlay && phase !== "guess" && (
-          <div className="self-center rounded-3xl bg-slate-950/75 px-10 py-8 text-center text-white shadow-soft backdrop-blur">
-            <h2 className="text-2xl font-semibold">{overlay.title}</h2>
-            <p className="mt-2 text-sm text-slate-200">{overlay.description}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {overlay.actions.map((action) => (
-                <button
-                  key={action.label}
-                  type="button"
-                  onClick={action.onClick}
-                  className={`rounded-full px-5 py-2 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 ${
-                    action.style === "primary"
-                      ? "bg-indigo-600 text-white shadow-indigo-500/40"
-                      : action.style === "success"
-                        ? "bg-emerald-500 text-white"
-                        : action.style === "danger"
-                          ? "bg-rose-500 text-white"
-                          : "bg-slate-100 text-slate-800"
-                  }`}
-                >
-                  {action.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        {!isGuessPhase && <OverlayPanel overlay={overlay} />}
       </div>
 
       {phase === "final" && (

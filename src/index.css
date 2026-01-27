@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.snippet-view {
+  clip-path: inset(18% 24% 22% 18% round 12px);
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 16px;
+  opacity: 0.85;
+  animation: confetti-fall 3.8s linear infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(var(--x), -20px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--x) + var(--drift)), 120vh, 0) rotate(360deg);
+  }
+}
